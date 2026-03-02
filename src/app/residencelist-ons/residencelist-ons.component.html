@@ -1,0 +1,22 @@
+<div class="residences-list">
+	<h2>Liste des résidences</h2>
+
+	<div *ngIf="loading">Chargement...</div>
+	<div *ngIf="error" class="error">{{ error }}</div>
+	<pre *ngIf="errorDetails" class="error-details">{{ errorDetails }}</pre>
+
+	<ul *ngIf="!loading && residences.length">
+		<li *ngFor="let r of residences" class="residence-item">
+			<img *ngIf="r.image" [src]="r.image" alt="{{ r.name }}" class="thumb" />
+			<div class="info">
+				<h3>{{ r.name }}</h3>
+				<p>{{ r.address }}</p>
+				<small>Status: {{ r.status }}</small>
+			</div>
+			<a *ngIf="r.id" [routerLink]="['/residences', r.id]" class="details-btn">Détails</a>
+			<button *ngIf="r.id" (click)="deleteResidence(r.id)" class="delete-btn">Supprimer</button>
+		</li>
+	</ul>
+
+	<div *ngIf="!loading && residences.length === 0">Aucune résidence trouvée.</div>
+</div>

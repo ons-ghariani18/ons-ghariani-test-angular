@@ -1,0 +1,24 @@
+.site-header{
+  background:#fff;
+  border-bottom:1px solid #eee;
+  padding:0.5rem 1rem;
+}
+.site-header .container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{font-weight:600;text-decoration:none;color:#111}
+.site-header a{margin-left:0.75rem;text-decoration:none;color:#555}
+
+.add-link {
+  padding: 0.4rem 0.8rem;
+  background-color: #28a745;
+  color: white;
+  border-radius: 4px;
+}
+
+.add-link:hover {
+  background-color: #218838;
+}
+

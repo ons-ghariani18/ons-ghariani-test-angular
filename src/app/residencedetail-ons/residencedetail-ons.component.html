@@ -1,0 +1,25 @@
+<div class="residence-detail">
+  <button class="back-button" routerLink="/residences">← Retour à la liste</button>
+
+  <div *ngIf="loading">Chargement...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && residence" class="detail-content">
+    <img *ngIf="residence.image" [src]="residence.image" alt="{{ residence.name }}" class="main-image" />
+    <div class="detail-info">
+      <h1>{{ residence.name }}</h1>
+      <p class="address"><strong>Adresse:</strong> {{ residence.address }}</p>
+      <p class="status" [class.available]="residence.status === 'disponible'" [class.unavailable]="residence.status !== 'disponible'">
+        <strong>Status:</strong> {{ residence.status }}
+      </p>
+      <p *ngIf="residence.created_at" class="created-at">
+        <strong>Créée le:</strong> {{ residence.created_at | date: 'medium' }}
+      </p>
+      <p *ngIf="residence.updated_at" class="updated-at">
+        <strong>Mise à jour le:</strong> {{ residence.updated_at | date: 'medium' }}
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !residence && !error">Résidence non trouvée.</div>
+</div>

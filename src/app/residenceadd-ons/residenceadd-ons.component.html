@@ -1,0 +1,49 @@
+<div class="add-form-container">
+  <h2>Ajouter une résidence</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" formControlName="name" />
+      <div class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+        Le nom est requis.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="address">Adresse</label>
+      <input id="address" formControlName="address" />
+      <div class="error" *ngIf="form.controls.address.touched && form.controls.address.invalid">
+        L'adresse est requise.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="image">URL de l'image</label>
+      <input id="image" formControlName="image" />
+      <div class="error" *ngIf="form.controls.image.touched && form.controls.image.invalid">
+        L'URL de l'image est requise.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option value="">-- choisir --</option>
+        <option value="disponible">disponible</option>
+        <option value="indisponible">indisponible</option>
+        <option value="reservé">reservé</option>
+      </select>
+      <div class="error" *ngIf="form.controls.status.touched && form.controls.status.invalid">
+        Le status est requis.
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="submitting">Ajouter</button>
+      <a routerLink="/residences" class="cancel-link">Annuler</a>
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </form>
+</div>
